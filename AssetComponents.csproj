@@ -3,6 +3,7 @@
     <Import Project="$(MSBuildProjectFullPath).user" Condition="Exists('$(MSBuildProjectFullPath).user')"/>
 
     <PropertyGroup>
+        <AssemblyVersion>0.1.0</AssemblyVersion>
         <TargetFramework>net472</TargetFramework>
         <LangVersion>9</LangVersion>
         <Nullable>disable</Nullable>
