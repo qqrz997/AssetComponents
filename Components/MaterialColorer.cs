@@ -40,9 +40,12 @@ namespace AssetComponents.Components
         public ColorSchemeType ColorSchemeType => colorSchemeType;
         public bool UseColorBoostEvents => useColorBoostEvents;
 
-        private void Awake()
+        private void OnEnable() => Init();
+        private void OnValidate() => Init();
+
+        private void Init()
         {
-            meshRenderer = GetComponent<MeshRenderer>();
+            if (!meshRenderer) meshRenderer = GetComponent<MeshRenderer>();
         }
 
         public void MirrorColorSchemeType()
@@ -54,6 +57,7 @@ namespace AssetComponents.Components
         {
             if (!meshRenderer) return;
             materialPropertyBlock ??= new();
+            meshRenderer.GetPropertyBlock(materialPropertyBlock, materialIndex);
             materialPropertyBlock.SetColor(propertyName, color * multiplierColor);
             meshRenderer.SetPropertyBlock(materialPropertyBlock, materialIndex);
         }
